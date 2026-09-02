@@ -183,15 +183,15 @@ select:focus,input:focus{border-color:#1a5c2a;box-shadow:0 0 0 2px rgba(26,92,42
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="app-body ds-dlt">
+<div class="app-body ds-ret">
 <div class="top-fixed">
 <div class="header">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="m8 17 2 4m6-4-2 4m-5 0h6"/></svg>
   <h1>RST Sales — วางแผนเยี่ยมลูกค้าแทรกเตอร์</h1>
-  <span id="subtitleSpan" style="font-size:12px;opacity:0.7">DLT 2011–2026 | อีสาน 6 จังหวัด | 75,939 คัน</span>
+  <span id="subtitleSpan" style="font-size:12px;opacity:0.7">RST Retention 2026 | ลูกค้าเช่าซื้อเดิม</span>
   <div class="dataset-switch">
-    <button id="dsBtnDlt" class="ds-btn active" onclick="setDataset('dlt')">🚜 คู่แข่ง (DLT)</button>
-    <button id="dsBtnRet" class="ds-btn" onclick="setDataset('ret')">🤝 ลูกค้าเดิม (RST)</button>
+    <button id="dsBtnDlt" class="ds-btn" onclick="setDataset('dlt')">🚜 คู่แข่ง (DLT)</button>
+    <button id="dsBtnRet" class="ds-btn active" onclick="setDataset('ret')">🤝 ลูกค้าเดิม (RST)</button>
   </div>
   <button id="layoutToggleBtn" onclick="toggleLayout()" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.4);border-radius:6px;color:#fff;padding:5px 12px;font-size:12px;cursor:pointer;font-family:'Sarabun',sans-serif;display:flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0">
     <span id="layoutIcon">⊞</span><span id="layoutLabel">3 Panel</span>
@@ -991,7 +991,7 @@ const EX_MAP={'lt10':'<10ปี','ge10':'≥10ปี'};
 const EX_COLOR={'<10ปี':'#1a8c3c','≥10ปี':'#c0392b'};
 function tbLabel(tb){ return tb==='ไม่ระบุตำบล' ? tb : ('ต.'+tb); }
 
-let currentDataset='dlt';
+let currentDataset='ret'; // RST retention view is the default on page load
 let activeProvRet='',openDistRet=null,openSubRet=null,openMooRet={};
 let openCardDistRet=null,openCardSubRet=null;
 let activeExecsRet=new Set();
@@ -1374,6 +1374,9 @@ function printRetList(){
 
 populateDropdownsRet();
 renderRet();
+// Fill in the accurate customer count now that RAW_RET is loaded (page defaults to this dataset)
+document.getElementById('subtitleSpan').textContent =
+  `RST Retention 2026 | ลูกค้าเช่าซื้อเดิม | ${RAW_RET.reduce((a,s)=>a+s.n,0).toLocaleString()} ราย`;
 
 </script>
 </div><!-- /old main placeholder -->
